@@ -8,7 +8,7 @@ const Box= (props)=>{
     return(
 
         <View style={[style.box,backgroundStyle]}>
-        <Text style={style.txt}>{props.color}</Text>
+        <Text style={style.txt}>{props.color} {props.name}</Text>
     </View>
     )
 }
@@ -17,12 +17,14 @@ const style= StyleSheet.create({
     box:{
     
     borderRadius:4,
-    padding:5,
+    padding:10,
     alignItems:"center",
-    marginBottom:4
+    marginBottom:10
     },
      txt:{
-    color:"white"
+    color:"white",
+    fontWeight:"800",
+    padding:5
   },
 })
 
