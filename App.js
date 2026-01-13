@@ -1,50 +1,24 @@
-import react from "react";
-import { View, Text, StyleSheet, FlatList } from "react-native"
-import Box from "./src/components/Box"
-import { COLORS } from "./src/components/RawData"
+import react from "react"
+import {View,Text} from "react-native"
+import { NavigationContainer } from "@react-navigation/native"
+import { NavigationContext } from "@react-navigation/native"
+import {createNativeStackNavigator} from "@react-navigation/native-stack"
 
-const App = () => {
-  return (
-    <View style={style.container}>
+import Home from "./Screens/Home"
+import Profile from "./Screens/Profile"
+import React from './node_modules/react-native-screens/src/TransitionProgressContext';
 
-      <FlatList
-        data={COLORS}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <Box name={item.name} color={item.value} />
-  )}
+const StackNavigator= createNativeStackNavigator()
+const App = () =>{
+  return(
+    <NavigationContainer>
+    <StackNavigator.Navigator initialRouteName="Profile">
+      <StackNavigator.Screen name="Home" component={Home} options={{title:"Dashboard"}}/>
+      <StackNavigator.Screen name="Profile" component={Profile} options={{title:"User setting"}}/>
+    </StackNavigator.Navigator>
 
-  ListHeaderComponent={<Text style={style.header}>List of Colors</Text> }
-      />
-
-    </View>
+    </NavigationContainer>
   )
 }
 
-const style = StyleSheet.create({
-
-  header: {
-    fontSize: 20,
-    fontWeight: "900",
-    marginBottom: 20,
-    color: "black"
-  },
-  txt: {
-    color: "white"
-  },
-  container: {
-    padding: 20,
-    paddingTop: 50,
-
-  },
-  box: {
-    color: "white",
-    borderRadius: 4,
-    padding: 5,
-    alignItems: "center",
-    marginBottom: 4
-  },
-
-})
-
-export default App;
+export default App
