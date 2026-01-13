@@ -1,28 +1,16 @@
 import react from "react";
 import { View, Text, StyleSheet } from "react-native"
-
+import Box from "./src/components/Box"
 
 const App = () => {
   return (
     <View style={style.container}>
 
         <Text style={style.header}>Boxes</Text>
-
-      <View style={[style.box1, style.box]}>
-        <Text style={style.txt}>Red</Text>
-      </View>
-
-      <View style={[style.box2, style.box]}>
-        <Text style={style.txt}>Green</Text>
-      </View>
-
-      <View style={[style.box3, style.box]}>
-        <Text style={style.txt}>Blue</Text>
-      </View>
-
-      <View style={[style.box4, style.box]}>
-        <Text style={style.txt}>Gray</Text>
-      </View>
+        <Box color="red"/>
+        <Box color="green"/>
+        <Box color="blue"/>
+        <Box color="violet"/>
     </View>
   )
 }
@@ -50,19 +38,6 @@ const style = StyleSheet.create({
     alignItems:"center",
     marginBottom:4
   },
-  box1:{
-    backgroundColor:"red",
-    
-  },
-  box2:{
-    backgroundColor:"blue",
-    },
-  box3:{
-    backgroundColor:"green",
- },
-  box4:{
-    backgroundColor:"gray",
-  }
 
 })
 
